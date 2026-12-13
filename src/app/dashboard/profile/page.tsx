@@ -83,9 +83,8 @@ export default function ProfilePage() {
     });
   };
 
-
-const handleImageUpload = async (
-  e: React.ChangeEvent<HTMLInputElement>
+  const handleImageUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = e.target.files?.[0];
 
@@ -128,8 +127,12 @@ const handleImageUpload = async (
         ...prev,
         image: data.imageUrl,
       }));
+
       console.log("Uploaded Image URL:", data.imageUrl);
-      setMessage("Image uploaded! Click Save Changes to update your profile.");
+
+      setMessage(
+        "Image uploaded! Click Save Changes to update your profile."
+      );
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Image upload failed."
@@ -139,7 +142,6 @@ const handleImageUpload = async (
       e.target.value = "";
     }
   };
-
 
   const handleUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -197,10 +199,11 @@ const handleImageUpload = async (
 
   if (!profile) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6">
-        <p className="text-red-500">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4">
+        <p className="text-center text-red-500">
           {error || "Unable to load profile."}
         </p>
+
         <button
           onClick={() => router.back()}
           className="btn btn-primary"
@@ -212,32 +215,34 @@ const handleImageUpload = async (
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10">
+    <main className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6 sm:py-10">
       <div className="mx-auto max-w-4xl">
-
+        {/* Back Button */}
         <button
           onClick={() => router.back()}
-          className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-700"
+          className="mb-5 flex min-h-10 items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-700 sm:mb-6"
         >
           <ArrowLeft size={18} />
           Back
         </button>
 
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-slate-900">
+        {/* Page Heading */}
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
             My Profile
           </h1>
-          <p className="mt-2 text-slate-500">
+
+          <p className="mt-2 text-sm leading-6 text-slate-500 sm:text-base">
             Manage your personal information and account details.
           </p>
         </div>
 
+        {/* Profile Card */}
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-
-          <div className="bg-linear-to-r from-blue-700 to-indigo-600 px-6 py-8 text-white">
-            <div className="flex flex-col items-center gap-4 sm:flex-row">
-
-              <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-white text-blue-700">
+          {/* Profile Header */}
+          <div className="bg-linear-to-r from-blue-600 to-indigo-500 px-4 py-7 text-white sm:px-6 sm:py-8">
+            <div className="flex min-w-0 flex-col items-center gap-4 sm:flex-row">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-white text-blue-700 sm:h-24 sm:w-24">
                 {formData.image ? (
                   <img
                     src={formData.image}
@@ -245,171 +250,192 @@ const handleImageUpload = async (
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <UserRound size={48} />
+                  <UserRound size={44} />
                 )}
               </div>
 
-              <div className="text-center sm:text-left">
-                <h2 className="text-2xl font-bold">
+              <div className="min-w-0 text-center sm:text-left">
+                <h2 className="wrap-break-word text-xl font-bold sm:text-2xl">
                   {profile.name}
                 </h2>
-                <p className="text-blue-100">{profile.email}</p>
+
+                <p className="mt-1 wrap-break-word text-sm text-blue-100">
+                  {profile.email}
+                </p>
 
                 <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
                   <span className="badge badge-outline border-white text-white">
                     {profile.role}
                   </span>
+
                   <span className="badge badge-outline border-white text-white">
                     {profile.plan} plan
                   </span>
                 </div>
               </div>
-
             </div>
           </div>
 
-          <form onSubmit={handleUpdate} className="space-y-6 p-6 sm:p-8">
-
+          {/* Profile Form */}
+          <form
+            onSubmit={handleUpdate}
+            className="space-y-5 p-4 sm:space-y-6 sm:p-8"
+          >
+            {/* Messages */}
             {message && (
-              <div className="alert alert-success">
-                {message}
+              <div className="alert alert-success min-w-0 text-sm">
+                <span className="wrap-break-word">{message}</span>
               </div>
             )}
 
             {error && (
-              <div className="alert alert-error">
-                {error}
+              <div className="alert alert-error min-w-0 text-sm">
+                <span className="wrap-break-word  ">{error}</span>
               </div>
             )}
 
+            {/* Personal Information */}
             <div>
-              <h3 className="text-xl font-semibold text-slate-900">
+              <h3 className="text-lg font-semibold text-slate-900 sm:text-xl">
                 Personal Information
               </h3>
-              <p className="mt-1 text-sm text-slate-500">
+
+              <p className="mt-1 text-sm leading-6 text-slate-500">
                 Update your profile information below.
               </p>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-
-              <div>
+            <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+              {/* Full Name */}
+              <div className="min-w-0">
                 <label className="mb-2 block text-sm font-medium text-slate-700">
                   Full Name
                 </label>
+
                 <input
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="input input-bordered w-full"
+                  className="input input-bordered w-full min-w-0"
                   placeholder="Your full name"
                 />
               </div>
 
-              <div>
+              {/* Email */}
+              <div className="min-w-0">
                 <label className="mb-2 block text-sm font-medium text-slate-700">
                   Email Address
                 </label>
+
                 <input
                   type="email"
                   value={profile.email}
                   readOnly
-                  className="input input-bordered w-full bg-slate-100"
+                  className="input input-bordered w-full min-w-0 bg-slate-100"
                 />
               </div>
 
-              <div>
+              {/* Phone */}
+              <div className="min-w-0">
                 <label className="mb-2 block text-sm font-medium text-slate-700">
                   Phone Number
                 </label>
+
                 <input
                   type="tel"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="input input-bordered w-full"
+                  className="input input-bordered w-full min-w-0"
                   placeholder="Your phone number"
                 />
               </div>
 
-              
-              <div>
+              {/* Image Upload */}
+              <div className="min-w-0">
                 <label className="mb-2 block text-sm font-medium text-slate-700">
                   Profile Picture
                 </label>
 
-                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-blue-400 bg-blue-50 px-4 py-4 text-sm font-medium text-blue-700 transition hover:bg-blue-100">
-                  <Upload size={18} />
-                    Choose Image
+                <label className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-blue-400 bg-blue-50 px-3 py-3 text-center text-sm font-medium text-blue-700 transition hover:bg-blue-100 sm:px-4">
+                  <Upload size={18} className="shrink-0" />
+                  Choose Image
 
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleImageUpload}
-                      disabled={saving}
-                      className="hidden"
-                    />
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                    disabled={saving}
+                    className="hidden"
+                  />
                 </label>
 
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs leading-5 text-slate-500">
                   JPG, PNG or other image formats. Maximum size 5 MB.
                 </p>
               </div>
-
-
             </div>
 
-            <div>
+            {/* Bio */}
+            <div className="min-w-0">
               <label className="mb-2 block text-sm font-medium text-slate-700">
                 About Me / Bio
               </label>
+
               <textarea
                 name="bio"
                 value={formData.bio}
                 onChange={handleChange}
                 rows={4}
                 maxLength={500}
-                className="textarea textarea-bordered w-full"
+                className="textarea textarea-bordered w-full min-w-0"
                 placeholder="Write something about yourself..."
               />
+
               <p className="mt-1 text-right text-xs text-slate-400">
                 {formData.bio.length}/500
               </p>
             </div>
 
-            <div className="grid gap-5 rounded-xl bg-slate-50 p-5 sm:grid-cols-2">
-              <div>
+            {/* Account Information */}
+            <div className="grid grid-cols-1 gap-4 rounded-xl bg-slate-50 p-4 sm:grid-cols-2 sm:gap-5 sm:p-5">
+              <div className="min-w-0">
                 <p className="text-sm text-slate-500">Account Role</p>
-                <p className="mt-1 font-semibold capitalize text-slate-900">
+
+                <p className="mt-1 wrap-break-word font-semibold capitalize text-slate-900">
                   {profile.role}
                 </p>
               </div>
 
-              <div>
-                <p className="text-sm text-slate-500">Subscription Plan</p>
-                <p className="mt-1 font-semibold capitalize text-slate-900">
+              <div className="min-w-0">
+                <p className="text-sm text-slate-500">
+                  Subscription Plan
+                </p>
+
+                <p className="mt-1 wrap-break-word font-semibold capitalize text-slate-900">
                   {profile.plan}
                 </p>
               </div>
             </div>
 
-            <div className="flex justify-end border-t border-slate-100 pt-5">
+            {/* Save Button */}
+            <div className="border-t border-slate-100 pt-5">
               <button
                 type="submit"
                 disabled={saving}
-                className="btn btn-primary gap-2 px-8"
+                className="btn btn-primary flex w-full items-center justify-center gap-2 sm:ml-auto sm:w-auto sm:px-8"
               >
                 {saving ? (
                   <span className="loading loading-spinner loading-sm" />
                 ) : (
                   <Save size={18} />
                 )}
+
                 {saving ? "Saving..." : "Save Changes"}
               </button>
             </div>
-
           </form>
         </div>
       </div>

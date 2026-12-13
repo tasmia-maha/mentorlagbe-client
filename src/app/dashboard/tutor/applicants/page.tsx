@@ -3,7 +3,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import {
   Users,
   Clock,
@@ -87,7 +86,6 @@ export default function TutorApplicantsPage() {
 
     fetchApplicants();
   }, [session.isPending, session.data, router]);
-
   // Accept or reject application
   const handleStatusUpdate = async (
     applicationId: string,
@@ -160,18 +158,43 @@ export default function TutorApplicantsPage() {
     switch (status) {
       case "accepted":
         return "bg-green-100 text-green-700";
-
       case "rejected":
         return "bg-red-100 text-red-700";
-
       default:
         return "bg-yellow-100 text-yellow-700";
     }
   };
 
+  const statistics = [
+    {
+      label: "Total Applicants",
+      count: applicants.length,
+      icon: Users,
+      color: "text-blue-600",
+    },
+    {
+      label: "Pending",
+      count: pendingCount,
+      icon: Clock,
+      color: "text-yellow-500",
+    },
+    {
+      label: "Accepted",
+      count: acceptedCount,
+      icon: CheckCircle,
+      color: "text-green-600",
+    },
+    {
+      label: "Rejected",
+      count: rejectedCount,
+      icon: XCircle,
+      color: "text-red-500",
+    },
+  ];
+
   if (session.isPending || loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center px-4">
         <span className="loading loading-spinner loading-lg text-primary" />
       </div>
     );
@@ -182,20 +205,20 @@ export default function TutorApplicantsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-8">
-      <div className="mx-auto max-w-6xl">
+    <main className="min-h-screen overflow-x-hidden bg-slate-50 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+      <div className="mx-auto w-full max-w-6xl">
 
         {/* Header */}
-        <div className="mb-8">
-          <p className="mb-2 text-sm font-semibold text-blue-600">
+        <div className="mb-6 sm:mb-8">
+          <p className="mb-2 text-xs font-semibold tracking-wide text-blue-600 sm:text-sm">
             TUTOR DASHBOARD
           </p>
 
-          <h1 className="text-3xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
             Student Applicants
           </h1>
 
-          <p className="mt-2 text-slate-500">
+          <p className="mt-2 text-sm leading-6 text-slate-500 sm:text-base">
             Review student applications and manage their requests.
           </p>
         </div>
@@ -203,98 +226,89 @@ export default function TutorApplicantsPage() {
         {/* Back */}
         <button
           onClick={() => router.back()}
-          className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-700"
+          className="mb-6 flex min-h-10 items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-700"
         >
           <ArrowLeft size={18} />
           Back
         </button>
 
         {/* Statistics */}
-        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-6 grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:mb-8 sm:gap-4 lg:grid-cols-4">
+          {statistics.map((item) => {
+            const Icon = item.icon;
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <Users className="mb-3 text-blue-600" size={25} />
-            <p className="text-sm text-slate-500">Total Applicants</p>
-            <h2 className="text-2xl font-bold text-slate-900">
-              {applicants.length}
-            </h2>
-          </div>
+            return (
+              <div
+                key={item.label}
+                className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+              >
+                <Icon
+                  className={`mb-3 ${item.color}`}
+                  size={24}
+                />
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <Clock className="mb-3 text-yellow-500" size={25} />
-            <p className="text-sm text-slate-500">Pending</p>
-            <h2 className="text-2xl font-bold text-slate-900">
-              {pendingCount}
-            </h2>
-          </div>
+                <p className="text-sm text-slate-500">
+                  {item.label}
+                </p>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <CheckCircle className="mb-3 text-green-600" size={25} />
-            <p className="text-sm text-slate-500">Accepted</p>
-            <h2 className="text-2xl font-bold text-slate-900">
-              {acceptedCount}
-            </h2>
-          </div>
-
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <XCircle className="mb-3 text-red-500" size={25} />
-            <p className="text-sm text-slate-500">Rejected</p>
-            <h2 className="text-2xl font-bold text-slate-900">
-              {rejectedCount}
-            </h2>
-          </div>
+                <h2 className="mt-1 text-2xl font-bold text-slate-900">
+                  {item.count}
+                </h2>
+              </div>
+            );
+          })}
         </div>
 
         {/* Messages */}
         {error && (
-          <div className="alert alert-error mb-5">
-            <span>{error}</span>
+          <div className="alert alert-error mb-5 min-w-0 text-sm">
+            <span className="wrap-break-word">{error}</span>
           </div>
         )}
 
         {successMessage && (
-          <div className="alert alert-success mb-5">
-            <span>{successMessage}</span>
+          <div className="alert alert-success mb-5 min-w-0 text-sm">
+            <span className="wrap-break-word">{successMessage}</span>
           </div>
         )}
 
         {/* Applicants List */}
         {applicants.length === 0 && !error ? (
-          <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center shadow-sm sm:px-6 sm:py-16">
             <Users
-              size={45}
-              className="mx-auto mb-4 text-slate-300"
+              size={42}
+              className="mx-auto mb-4 text-slate-300 sm:h-12 sm:w-12"
             />
 
-            <h2 className="text-xl font-bold text-slate-800">
+            <h2 className="text-lg font-bold text-slate-800 sm:text-xl">
               No Applicants Yet
             </h2>
 
-            <p className="mt-2 text-slate-500">
+            <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-500">
               Students who apply for your approved tuitions will appear here.
             </p>
           </div>
         ) : (
-          <div className="space-y-5">
+          <div className="space-y-4 sm:space-y-5">
             {applicants.map((applicant) => (
               <div
                 key={applicant._id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+                className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
               >
                 {/* Applicant Header */}
-                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                  <div>
-                    <h2 className="text-xl font-bold text-slate-900">
+                <div className="flex min-w-0 flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                  <div className="min-w-0">
+                    <h2 className="-break-word text-lg font-bold text-slate-900 sm:text-xl">
                       {applicant.studentName}
                     </h2>
 
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 -break-word text-sm text-slate-500">
                       {applicant.studentEmail}
                     </p>
                   </div>
 
                   <span
-                    className={`w-fit rounded-full px-3 py-1 text-xs font-semibold capitalize ${getStatusStyle(
+                    className={`w-fit shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold capitalize ${getStatusStyle(
                       applicant.status
                     )}`}
                   >
@@ -303,33 +317,39 @@ export default function TutorApplicantsPage() {
                 </div>
 
                 {/* Tuition Information */}
-                <div className="mt-5 rounded-xl bg-slate-50 p-4">
+                <div className="mt-5 min-w-0 rounded-xl bg-slate-50 p-3 sm:p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                     Applied for
                   </p>
 
-                  <h3 className="mt-1 font-bold text-slate-800">
+                  <h3 className="mt-1 -break-word font-bold text-slate-800">
                     {applicant.tuitionTitle}
                   </h3>
 
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm leading-6 text-slate-500">
                     {applicant.subject} • Monthly Fee: ৳
                     {applicant.monthlyFee}
                   </p>
                 </div>
 
                 {/* Student Details */}
-                <div className="mt-5 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
-                  <div>
-                    <p className="text-slate-400">Phone Number</p>
-                    <p className="mt-1 font-semibold text-slate-700">
+                <div className="mt-5 grid grid-cols-1 gap-4 text-sm min-[450px]:grid-cols-2">
+                  <div className="min-w-0">
+                    <p className="text-xs text-slate-400 sm:text-sm">
+                      Phone Number
+                    </p>
+
+                    <p className="mt-1 -break-word font-semibold text-slate-700">
                       {applicant.studentPhone}
                     </p>
                   </div>
 
-                  <div>
-                    <p className="text-slate-400">Preferred Schedule</p>
-                    <p className="mt-1 font-semibold text-slate-700">
+                  <div className="min-w-0">
+                    <p className="text-xs text-slate-400 sm:text-sm">
+                      Preferred Schedule
+                    </p>
+
+                    <p className="mt-1 -break-word font-semibold text-slate-700">
                       {applicant.preferredSchedule}
                     </p>
                   </div>
@@ -337,32 +357,32 @@ export default function TutorApplicantsPage() {
 
                 {/* Student Note */}
                 {applicant.studentNote && (
-                  <div className="mt-5">
+                  <div className="mt-5 min-w-0">
                     <p className="text-sm font-semibold text-slate-600">
                       Student Note
                     </p>
 
-                    <p className="mt-2 rounded-lg bg-blue-50 p-3 text-sm text-slate-700">
+                    <p className="mt-2 -break-word rounded-lg bg-blue-50 p-3 text-sm leading-6 text-slate-700">
                       {applicant.studentNote}
                     </p>
                   </div>
                 )}
 
                 {/* Application Date */}
-                <p className="mt-5 text-xs text-slate-400">
+                <p className="mt-5 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-400">
                   Applied on:{" "}
                   {new Date(applicant.appliedAt).toLocaleDateString()}
                 </p>
 
                 {/* Actions */}
                 {applicant.status === "pending" && (
-                  <div className="mt-5 flex flex-wrap gap-3 border-t border-slate-100 pt-5">
+                  <div className="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-5 min-[400px]:flex-row">
                     <button
                       onClick={() =>
                         handleStatusUpdate(applicant._id, "accepted")
                       }
                       disabled={updatingId !== null}
-                      className="btn border-0 bg-green-600 text-white hover:bg-green-700"
+                      className="btn min-h-11 w-full border-0 bg-green-600 text-white hover:bg-green-700 min-[400px]:w-auto"
                     >
                       {updatingId === applicant._id ? (
                         <span className="loading loading-spinner loading-sm" />
@@ -377,7 +397,7 @@ export default function TutorApplicantsPage() {
                         handleStatusUpdate(applicant._id, "rejected")
                       }
                       disabled={updatingId !== null}
-                      className="btn border border-red-200 bg-white text-red-600 hover:bg-red-50"
+                      className="btn min-h-11 w-full border border-red-200 bg-white text-red-600 hover:bg-red-50 min-[400px]:w-auto"
                     >
                       <XCircle size={17} />
                       Reject

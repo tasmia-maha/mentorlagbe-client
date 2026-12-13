@@ -125,64 +125,80 @@ export default function PostTuitionPage() {
 
   if (isPending || !session || session.user.role !== "tutor") {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center px-4">
         <span className="loading loading-spinner loading-lg text-primary"></span>
       </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-base-200 px-4 py-10">
-      <div className="mx-auto max-w-3xl">
+    <main className="min-h-screen overflow-x-hidden bg-base-200 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+      <div className="mx-auto w-full max-w-3xl">
+
+        {/* Back Button */}
         <button
           onClick={() => router.back()}
-          className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-700"
+          className="mb-5 flex min-h-10 items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-700 sm:mb-6"
         >
           <ArrowLeft size={18} />
           Back
         </button>
 
-        <div className="rounded-2xl bg-base-100 p-6 shadow-sm sm:p-10">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-base-content">
+        {/* Form Card */}
+        <div className="min-w-0 rounded-2xl bg-base-100 p-4 shadow-sm sm:p-6 md:p-8 lg:p-10">
+
+          {/* Header */}
+          <div className="mb-6 sm:mb-8">
+            <h1 className="text-2xl font-bold leading-tight text-base-content sm:text-3xl">
               Post a New Tuition
             </h1>
-            <p className="mt-2 text-base-content/60">
+
+            <p className="mt-2 text-sm leading-6 text-base-content/60 sm:text-base">
               Share your teaching opportunity and connect with students.
             </p>
           </div>
 
+          {/* Success Message */}
           {message && (
-            <div className="alert alert-success mb-6">
-              <span>{message}</span>
+            <div className="alert alert-success mb-5 min-w-0 text-sm sm:mb-6">
+              <span className="wrap-break-word">{message}</span>
             </div>
           )}
 
+          {/* Error Message */}
           {error && (
-            <div className="alert alert-error mb-6">
-              <span>{error}</span>
+            <div className="alert alert-error mb-5 min-w-0 text-sm sm:mb-6">
+              <span className="wrap-break-word">{error}</span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label className="mb-2 block font-semibold">
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
+
+            {/* Tuition Title */}
+            <div className="min-w-0">
+              <label className="mb-2 block text-sm font-semibold sm:text-base">
                 Tuition Title *
               </label>
+
               <input
                 type="text"
                 name="title"
                 value={form.title}
                 onChange={handleChange}
                 placeholder="e.g. Mathematics Tutor Needed for Class 10"
-                className="input input-bordered w-full"
+                className="input input-bordered min-w-0 w-full"
                 required
               />
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label className="mb-2 block font-semibold">Subject *</label>
+            {/* Subject and Class */}
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="min-w-0">
+                <label className="mb-2 block text-sm font-semibold sm:text-base">
+                  Subject *
+                </label>
+
                 <input
                   type="text"
                   name="subject"
@@ -194,10 +210,11 @@ export default function PostTuitionPage() {
                 />
               </div>
 
-              <div>
-                <label className="mb-2 block font-semibold">
+              <div className="min-w-0">
+                <label className="mb-2 block text-sm font-semibold sm:text-base">
                   Class / Level *
                 </label>
+
                 <input
                   type="text"
                   name="classLevel"
@@ -210,11 +227,13 @@ export default function PostTuitionPage() {
               </div>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label className="mb-2 block font-semibold">
+            {/* Teaching Mode and Location */}
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="min-w-0">
+                <label className="mb-2 block text-sm font-semibold sm:text-base">
                   Teaching Mode *
                 </label>
+
                 <select
                   name="mode"
                   value={form.mode}
@@ -226,10 +245,11 @@ export default function PostTuitionPage() {
                 </select>
               </div>
 
-              <div>
-                <label className="mb-2 block font-semibold">
+              <div className="min-w-0">
+                <label className="mb-2 block text-sm font-semibold sm:text-base">
                   Location
                 </label>
+
                 <input
                   type="text"
                   name="location"
@@ -241,11 +261,13 @@ export default function PostTuitionPage() {
               </div>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label className="mb-2 block font-semibold">
+            {/* Monthly Fee and Days */}
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="min-w-0">
+                <label className="mb-2 block text-sm font-semibold sm:text-base">
                   Monthly Fee (BDT) *
                 </label>
+
                 <input
                   type="number"
                   name="monthlyFee"
@@ -258,10 +280,11 @@ export default function PostTuitionPage() {
                 />
               </div>
 
-              <div>
-                <label className="mb-2 block font-semibold">
+              <div className="min-w-0">
+                <label className="mb-2 block text-sm font-semibold sm:text-base">
                   Days Per Week *
                 </label>
+
                 <select
                   name="daysPerWeek"
                   value={form.daysPerWeek}
@@ -277,10 +300,12 @@ export default function PostTuitionPage() {
               </div>
             </div>
 
-            <div>
-              <label className="mb-2 block font-semibold">
+            {/* Banner Image */}
+            <div className="min-w-0">
+              <label className="mb-2 block text-sm font-semibold sm:text-base">
                 Banner Image URL
               </label>
+
               <input
                 type="url"
                 name="bannerImage"
@@ -289,29 +314,33 @@ export default function PostTuitionPage() {
                 placeholder="https://example.com/image.jpg"
                 className="input input-bordered w-full"
               />
-              <p className="mt-1 text-xs text-base-content/50">
+
+              <p className="mt-2 text-xs leading-5 text-base-content/50">
                 Optional. You can add an image URL here.
               </p>
             </div>
 
-            <div>
-              <label className="mb-2 block font-semibold">
+            {/* Description */}
+            <div className="min-w-0">
+              <label className="mb-2 block text-sm font-semibold sm:text-base">
                 Tuition Description *
               </label>
+
               <textarea
                 name="description"
                 value={form.description}
                 onChange={handleChange}
                 placeholder="Describe the tuition requirements, schedule, and other details..."
-                className="textarea textarea-bordered min-h-32 w-full"
+                className="textarea textarea-bordered min-h-36 w-full"
                 required
               />
             </div>
 
+            {/* Submit */}
             <button
               type="submit"
               disabled={loading}
-              className="btn btn-primary w-full"
+              className="btn btn-primary min-h-12 w-full text-sm sm:text-base"
             >
               {loading ? (
                 <>
@@ -324,7 +353,7 @@ export default function PostTuitionPage() {
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-base-content/50">
+          <p className="mt-5 text-center text-xs leading-5 text-base-content/50 sm:text-sm">
             Your tuition post will remain pending until an admin approves it.
           </p>
         </div>

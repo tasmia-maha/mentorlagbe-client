@@ -74,9 +74,7 @@ export default function AdminDashboard() {
         setStats(result.stats);
       } catch (err) {
         setError(
-          err instanceof Error
-            ? err.message
-            : "Something went wrong."
+          err instanceof Error ? err.message : "Something went wrong."
         );
       } finally {
         setLoadingStats(false);
@@ -150,22 +148,45 @@ export default function AdminDashboard() {
     },
   ];
 
+  const managementLinks = [
+    {
+      title: "Manage Users",
+      description: "View and manage registered users.",
+      href: "/dashboard/admin/users",
+      icon: Users,
+    },
+    {
+      title: "Manage Tuitions",
+      description: "Review and approve tuition posts.",
+      href: "/dashboard/admin/tuitions",
+      icon: BookOpen,
+    },
+    {
+      title: "Transactions",
+      description: "Monitor payment transactions.",
+      href: "/dashboard/admin/transactions",
+      icon: CreditCard,
+    },
+  ];
+
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Navbar */}
-      <nav className="border-b border-slate-200 bg-white px-6 py-4">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
+      <nav className="border-b border-slate-200 bg-white px-4 py-3 sm:px-6 sm:py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <Link
             href="/"
-            className="flex items-center gap-2 text-xl font-extrabold text-blue-950"
+            className="flex min-w-0 items-center gap-2 text-lg font-extrabold text-blue-950 sm:text-xl"
           >
-            <GraduationCap size={28} />
-            Mentor<span className="text-sky-500">Lagbe</span>
+            <GraduationCap className="shrink-0" size={26} />
+            <span>
+              Mentor<span className="text-sky-500">Lagbe</span>
+            </span>
           </Link>
 
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="flex shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:px-4"
           >
             <LogOut size={17} />
             Logout
@@ -173,16 +194,18 @@ export default function AdminDashboard() {
         </div>
       </nav>
 
-      <section className="mx-auto max-w-7xl px-6 py-12">
-        {/* Welcome */}
-        <div className="rounded-2xl bg-blue-950 p-8 text-white">
-          <p className="text-sm text-blue-200">Admin Dashboard</p>
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+        {/* Welcome Banner */}
+        <div className="rounded-2xl bg-blue-950 p-5 text-white sm:p-8">
+          <p className="text-sm font-medium text-blue-200">
+            Admin Dashboard
+          </p>
 
-          <h1 className="mt-3 text-3xl font-extrabold">
+          <h1 className="mt-3 wrap-break-word text-2xl font-extrabold sm:text-3xl">
             Welcome, {session.user.name}!
           </h1>
 
-          <p className="mt-3 text-blue-100">
+          <p className="mt-3 text-sm leading-6 text-blue-100 sm:text-base">
             Manage users, monitor tuition activities, and oversee
             the MentorLagbe platform.
           </p>
@@ -194,42 +217,40 @@ export default function AdminDashboard() {
         </div>
 
         {/* Statistics */}
-        <div className="mt-10">
-          <h2 className="mb-5 text-2xl font-bold text-blue-950">
+        <div className="mt-8 sm:mt-10">
+          <h2 className="mb-5 text-xl font-bold text-blue-950 sm:text-2xl">
             Platform Overview
           </h2>
 
           {loadingStats ? (
-            <div className="flex justify-center rounded-2xl bg-white p-12">
+            <div className="flex justify-center rounded-2xl bg-white p-10 sm:p-12">
               <span className="loading loading-spinner loading-lg text-blue-900" />
             </div>
           ) : error ? (
-            <div className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">
+            <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-700 sm:p-5">
               {error}
             </div>
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 min-[500px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
               {dashboardCards.map((card) => {
                 const Icon = card.icon;
 
                 return (
                   <div
                     key={card.title}
-                    className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                    className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
                   >
-                    <div className="flex items-center justify-between">
-                      <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-xl ${card.color}`}
-                      >
-                        <Icon size={25} />
-                      </div>
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${card.color}`}
+                    >
+                      <Icon size={24} />
                     </div>
 
-                    <p className="mt-5 text-sm font-medium text-slate-500">
+                    <p className="mt-4 wrap-break-word text-sm font-medium text-slate-500 sm:mt-5">
                       {card.title}
                     </p>
 
-                    <h3 className="mt-1 text-3xl font-extrabold text-blue-950">
+                    <h3 className="mt-1 wrap-break-word text-2xl font-extrabold text-blue-950 sm:text-3xl">
                       {card.value ?? 0}
                     </h3>
                   </div>
@@ -240,50 +261,39 @@ export default function AdminDashboard() {
         </div>
 
         {/* Management Links */}
-        <div className="mt-12">
-          <h2 className="mb-5 text-2xl font-bold text-blue-950">
+        <div className="mt-10 sm:mt-12">
+          <h2 className="mb-5 text-xl font-bold text-blue-950 sm:text-2xl">
             Management
           </h2>
 
-          <div className="grid gap-5 md:grid-cols-3">
-            <Link
-              href="/dashboard/admin/users"
-              className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg"
-            >
-              <Users size={30} className="text-blue-900" />
-              <h3 className="mt-4 text-lg font-bold text-slate-900">
-                Manage Users
-              </h3>
-              <p className="mt-2 text-sm text-slate-500">
-                View and manage registered users.
-              </p>
-            </Link>
+          <div className="grid grid-cols-1 gap-4 min-[500px]:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            {managementLinks.map((link) => {
+              const Icon = link.icon;
 
-            <Link
-              href="/dashboard/admin/tuitions"
-              className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg"
-            >
-              <BookOpen size={30} className="text-blue-900" />
-              <h3 className="mt-4 text-lg font-bold text-slate-900">
-                Manage Tuitions
-              </h3>
-              <p className="mt-2 text-sm text-slate-500">
-                Review and approve tuition posts.
-              </p>
-            </Link>
+              return (
+                <Link
+                  key={link.title}
+                  href={link.href}
+                  className="group flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-6"
+                >
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 transition group-hover:bg-blue-100">
+                    <Icon size={27} className="text-blue-900" />
+                  </div>
 
-            <Link
-              href="/dashboard/admin/transactions"
-              className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg"
-            >
-              <CreditCard size={30} className="text-blue-900" />
-              <h3 className="mt-4 text-lg font-bold text-slate-900">
-                Transactions
-              </h3>
-              <p className="mt-2 text-sm text-slate-500">
-                Monitor payment transactions.
-              </p>
-            </Link>
+                  <h3 className="mt-4 wrap-break-word text-lg font-bold text-slate-900">
+                    {link.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-6 text-slate-500">
+                    {link.description}
+                  </p>
+
+                  <span className="mt-4 text-sm font-semibold text-blue-700">
+                    Explore →
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

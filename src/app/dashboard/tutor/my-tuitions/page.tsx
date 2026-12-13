@@ -110,9 +110,38 @@ export default function MyTuitionsPage() {
     }
   };
 
+  const pendingCount = tuitions.filter(
+    (t) => t.approvalStatus === "pending"
+  ).length;
+
+  const approvedCount = tuitions.filter(
+    (t) => t.approvalStatus === "approved"
+  ).length;
+
+  const statistics = [
+    {
+      label: "Total Tuitions",
+      count: tuitions.length,
+      icon: BookOpen,
+      color: "text-blue-600",
+    },
+    {
+      label: "Pending",
+      count: pendingCount,
+      icon: Clock,
+      color: "text-yellow-500",
+    },
+    {
+      label: "Approved",
+      count: approvedCount,
+      icon: CheckCircle,
+      color: "text-green-600",
+    },
+  ];
+
   if (session.isPending || loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center px-4">
         <span className="loading loading-spinner loading-lg text-primary" />
       </div>
     );
@@ -123,194 +152,192 @@ export default function MyTuitionsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-8">
-      <div className="mx-auto max-w-6xl">
+    <main className="min-h-screen overflow-x-hidden bg-slate-50 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+      <div className="mx-auto w-full max-w-6xl">
 
         {/* Header */}
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <p className="mb-2 text-sm font-semibold text-blue-600">
+        <div className="mb-6 flex min-w-0 flex-col justify-between gap-4 sm:mb-8 sm:flex-row sm:items-center">
+          <div className="min-w-0">
+            <p className="mb-2 text-xs font-semibold tracking-wide text-blue-600 sm:text-sm">
               TUTOR DASHBOARD
             </p>
 
-            <h1 className="text-3xl font-bold text-slate-900">
+            <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
               My Tuitions
             </h1>
 
-            <p className="mt-2 text-slate-500">
+            <p className="mt-2 text-sm leading-6 text-slate-500 sm:text-base">
               Manage and track all your posted tuition listings.
             </p>
           </div>
+
           <Link
             href="/dashboard/tutor/post-tuition"
-            className="btn border-0 bg-blue-600 text-white hover:bg-blue-700"
+            className="btn min-h-11 w-full shrink-0 border-0 bg-blue-600 text-white hover:bg-blue-700 sm:w-auto"
           >
             <Plus size={18} />
             Post New Tuition
           </Link>
         </div>
-        {/* Back to Dashboard */}
-          <button
+
+        {/* Back Button */}
+        <button
           onClick={() => router.back()}
-          className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-700"
+          className="mb-6 flex min-h-10 items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-700"
         >
           <ArrowLeft size={18} />
           Back
         </button>
-        {/* Summary */}
-        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center gap-3">
-              <BookOpen className="text-blue-600" size={24} />
-              <div>
-                <p className="text-sm text-slate-500">Total Tuitions</p>
-                <h2 className="text-2xl font-bold text-slate-900">
-                  {tuitions.length}
-                </h2>
-              </div>
-            </div>
-          </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center gap-3">
-              <Clock className="text-yellow-500" size={24} />
-              <div>
-                <p className="text-sm text-slate-500">Pending</p>
-                <h2 className="text-2xl font-bold text-slate-900">
-                  {tuitions.filter(
-                    (t) => t.approvalStatus === "pending"
-                  ).length}
-                </h2>
-              </div>
-            </div>
-          </div>
+        {/* Summary Statistics */}
+        <div className="mb-6 grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:mb-8 sm:gap-4 lg:grid-cols-3">
+          {statistics.map((item) => {
+            const Icon = item.icon;
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center gap-3">
-              <CheckCircle className="text-green-600" size={24} />
-              <div>
-                <p className="text-sm text-slate-500">Approved</p>
-                <h2 className="text-2xl font-bold text-slate-900">
-                  {tuitions.filter(
-                    (t) => t.approvalStatus === "approved"
-                  ).length}
-                </h2>
+            return (
+              <div
+                key={item.label}
+                className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+              >
+                <div className="flex items-center gap-3">
+                  <Icon className={item.color} size={24} />
+
+                  <div className="min-w-0">
+                    <p className="text-sm text-slate-500">
+                      {item.label}
+                    </p>
+
+                    <h2 className="text-2xl font-bold text-slate-900">
+                      {item.count}
+                    </h2>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
 
         {/* Error */}
         {error && (
-          <div className="alert alert-error mb-6">
-            <span>{error}</span>
+          <div className="alert alert-error mb-6 min-w-0 text-sm">
+            <span className="wrap-break-word">{error}</span>
           </div>
         )}
 
         {/* Tuition List */}
         {tuitions.length === 0 && !error ? (
-          <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center shadow-sm sm:px-6 sm:py-16">
             <BookOpen
-              size={45}
-              className="mx-auto mb-4 text-slate-300"
+              size={42}
+              className="mx-auto mb-4 text-slate-300 sm:h-12 sm:w-12"
             />
 
-            <h2 className="text-xl font-bold text-slate-800">
+            <h2 className="text-lg font-bold text-slate-800 sm:text-xl">
               No Tuitions Found
             </h2>
 
-            <p className="mt-2 text-slate-500">
+            <p className="mt-2 text-sm leading-6 text-slate-500">
               You have not posted any tuition yet.
             </p>
 
             <Link
               href="/dashboard/tutor/post-tuition"
-              className="btn mt-6 border-0 bg-blue-600 text-white hover:bg-blue-700"
+              className="btn mt-6 min-h-11 border-0 bg-blue-600 text-white hover:bg-blue-700"
             >
               <Plus size={18} />
               Post Your First Tuition
             </Link>
           </div>
         ) : (
-          <div className="space-y-5">
+          <div className="space-y-4 sm:space-y-5">
             {tuitions.map((tuition) => {
               const status = getStatus(tuition.approvalStatus);
 
               return (
                 <div
                   key={tuition._id}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-6"
+                  className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-md sm:p-6"
                 >
-                  <div className="flex flex-col justify-between gap-4 sm:flex-row">
-                    <div className="flex-1">
-                      <div className="mb-3 flex flex-wrap items-center gap-3">
-                        <h2 className="text-xl font-bold text-slate-900">
-                          {tuition.title}
-                        </h2>
+                  {/* Title and Status */}
+                  <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0">
+                      <h2 className="wrap-break-word text-lg font-bold text-slate-900 sm:text-xl">
+                        {tuition.title}
+                      </h2>
 
-                        <span
-                          className={`flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${status.className}`}
-                        >
-                          {status.icon}
-                          {status.label}
-                        </span>
-                      </div>
-
-                      <p className="mb-4 text-sm text-slate-500">
+                      <p className="mt-2 text-sm text-slate-500">
                         {tuition.subject} • {tuition.classLevel}
                       </p>
+                    </div>
 
-                      <div className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-                        <div>
-                          <p className="text-slate-400">Mode</p>
-                          <p className="mt-1 font-semibold text-slate-700">
-                            {tuition.mode}
-                          </p>
-                        </div>
+                    <span
+                      className={`flex w-fit shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold ${status.className}`}
+                    >
+                      {status.icon}
+                      {status.label}
+                    </span>
+                  </div>
 
-                        <div>
-                          <p className="text-slate-400">Monthly Fee</p>
-                          <p className="mt-1 font-semibold text-slate-700">
-                            ৳{tuition.monthlyFee}
-                          </p>
-                        </div>
+                  {/* Tuition Details */}
+                  <div className="mt-5 grid grid-cols-2 gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="min-w-0">
+                      <p className="text-xs text-slate-400 sm:text-sm">
+                        Mode
+                      </p>
+                      <p className="mt-1 wrap-break-word font-semibold text-slate-700">
+                        {tuition.mode}
+                      </p>
+                    </div>
 
-                        <div>
-                          <p className="text-slate-400">Days / Week</p>
-                          <p className="mt-1 font-semibold text-slate-700">
-                            {tuition.daysPerWeek} days
-                          </p>
-                        </div>
+                    <div className="min-w-0">
+                      <p className="text-xs text-slate-400 sm:text-sm">
+                        Monthly Fee
+                      </p>
+                      <p className="mt-1 font-semibold text-slate-700">
+                        ৳{tuition.monthlyFee}
+                      </p>
+                    </div>
 
-                        <div>
-                          <p className="text-slate-400">Location</p>
-                          <p className="mt-1 font-semibold text-slate-700">
-                            {tuition.location || "Not specified"}
-                          </p>
-                        </div>
-                      </div>
+                    <div className="min-w-0">
+                      <p className="text-xs text-slate-400 sm:text-sm">
+                        Days / Week
+                      </p>
+                      <p className="mt-1 font-semibold text-slate-700">
+                        {tuition.daysPerWeek} days
+                      </p>
+                    </div>
 
-                      <p className="mt-4 text-xs text-slate-400">
-                        Posted:{" "}
-                        {new Date(tuition.createdAt).toLocaleDateString()}
+                    <div className="min-w-0">
+                      <p className="text-xs text-slate-400 sm:text-sm">
+                        Location
+                      </p>
+                      <p className="mt-1 wrap-break-word font-semibold text-slate-700">
+                        {tuition.location || "Not specified"}
                       </p>
                     </div>
                   </div>
 
+                  {/* Posted Date */}
+                  <p className="mt-5 border-t border-slate-100 pt-4 text-xs text-slate-400">
+                    Posted:{" "}
+                    {new Date(tuition.createdAt).toLocaleDateString()}
+                  </p>
+
+                  {/* Approval Messages */}
                   {tuition.approvalStatus === "pending" && (
-                    <div className="mt-5 rounded-lg bg-yellow-50 p-3 text-sm text-yellow-800">
+                    <div className="mt-4 rounded-lg bg-yellow-50 p-3 text-sm leading-6 text-yellow-800">
                       Your tuition is waiting for admin approval.
                     </div>
                   )}
 
                   {tuition.approvalStatus === "approved" && (
-                    <div className="mt-5 rounded-lg bg-green-50 p-3 text-sm text-green-800">
+                    <div className="mt-4 rounded-lg bg-green-50 p-3 text-sm leading-6 text-green-800">
                       Your tuition has been approved and can be visible to students.
                     </div>
                   )}
 
                   {tuition.approvalStatus === "rejected" && (
-                    <div className="mt-5 rounded-lg bg-red-50 p-3 text-sm text-red-800">
+                    <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm leading-6 text-red-800">
                       Your tuition was rejected by the admin.
                     </div>
                   )}
@@ -319,7 +346,6 @@ export default function MyTuitionsPage() {
             })}
           </div>
         )}
-
       </div>
     </main>
   );

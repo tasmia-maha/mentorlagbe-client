@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { authClient } from "@/lib/auth";
-import {useRouter} from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   GraduationCap,
   BookOpen,
@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 export default function StudentDashboard() {
-const router = useRouter();
+  const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
 
   const handleLogout = async () => {
@@ -32,24 +32,59 @@ const router = useRouter();
 
   if (!session) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <p>Please sign in to access your dashboard.</p>
+      <div className="flex min-h-screen items-center justify-center px-4">
+        <p className="text-center text-slate-600">
+          Please sign in to access your dashboard.
+        </p>
       </div>
     );
   }
 
+  const dashboardCards = [
+    {
+      title: "Find Tutors",
+      description: "Explore available tuition opportunities.",
+      href: "/tuitions",
+      icon: Search,
+    },
+    {
+      title: "My Applications",
+      description: "Track your tuition application status.",
+      href: "/dashboard/student/my-applications",
+      icon: BookOpen,
+    },
+    {
+      title: "My Profile",
+      description: "View and manage your account.",
+      href: "/dashboard/profile",
+      icon: UserRound,
+    },
+    {
+      title: "Pricing & Upgrade",
+      description: "Explore Pro membership and unlock more benefits.",
+      href: "/pricing",
+      icon: Crown,
+    },
+  ];
+
   return (
     <main className="min-h-screen bg-slate-50">
-      <nav className="border-b border-slate-200 bg-white px-6 py-4">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-xl font-extrabold text-blue-950">
-            <GraduationCap size={28} />
-            Mentor<span className="text-sky-500">Lagbe</span>
+      {/* Navbar */}
+      <nav className="border-b border-slate-200 bg-white px-4 py-3 sm:px-6 sm:py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="flex min-w-0 items-center gap-2 text-lg font-extrabold text-blue-950 sm:text-xl"
+          >
+            <GraduationCap className="shrink-0" size={26} />
+            <span>
+              Mentor<span className="text-sky-500">Lagbe</span>
+            </span>
           </Link>
 
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="flex shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:px-4"
           >
             <LogOut size={17} />
             Logout
@@ -57,74 +92,52 @@ const router = useRouter();
         </div>
       </nav>
 
-      <section className="mx-auto max-w-7xl px-6 py-12">
-        <div className="rounded-2xl bg-blue-950 p-8 text-white">
-          <p className="text-sm text-blue-200">Student Dashboard</p>
+      {/* Dashboard Content */}
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+        {/* Welcome Banner */}
+        <div className="rounded-2xl bg-blue-950 p-5 text-white sm:p-8">
+          <p className="text-sm font-medium text-blue-200">
+            Student Dashboard
+          </p>
 
-          <h1 className="mt-3 text-3xl font-extrabold">
+          <h1 className="mt-3 wrap-break-word text-2xl font-extrabold sm:text-3xl">
             Welcome, {session.user.name}!
           </h1>
 
-          <p className="mt-3 text-blue-100">
+          <p className="mt-3 text-sm leading-6 text-blue-100 sm:text-base">
             Find the right tutor and continue your learning journey.
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          <Link
-            href="/tuitions"
-            className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg"
-          >
-            <Search className="text-blue-900" size={30} />
-            <h2 className="mt-4 text-xl font-bold text-slate-900">
-              Find Tutors
-            </h2>
-            <p className="mt-2 text-sm text-slate-500">
-              Explore available tuition opportunities.
-            </p>
-          </Link>
+        {/* Dashboard Cards */}
+        <div className="mt-6 grid grid-cols-1 gap-4 min-[500px]:grid-cols-2 sm:mt-8 sm:gap-6 lg:grid-cols-3">
+          {dashboardCards.map((card) => {
+            const Icon = card.icon;
 
-          <Link href="/dashboard/student/my-applications">
-            <div className="cursor-pointer rounded-2xl border border-slate-200 bg-white p-6 hover:-translate-y-1 hover:shadow-lg">
-              <BookOpen className="text-blue-900" size={30} />
-              <h2 className="mt-4 text-xl font-bold text-slate-900">
-                My Applications
-              </h2>
-              <p className="mt-2 text-sm text-slate-500">
-                Track your tuition application status.
-              </p>
-            </div>
-          </Link>
+            return (
+              <Link
+                key={card.title}
+                href={card.href}
+                className="group flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-6"
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 transition group-hover:bg-blue-100">
+                  <Icon className="text-blue-900" size={27} />
+                </div>
 
-          <Link
-            href="/dashboard/profile"
-            className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg"
-          >
-            <UserRound size={30} className="text-blue-900" />
+                <h2 className="mt-4 wrap-break-word text-lg font-bold text-slate-900 sm:text-xl">
+                  {card.title}
+                </h2>
 
-            <h2 className="mt-4 text-xl font-bold text-slate-900">
-              My Profile
-            </h2>
+                <p className="mt-2 text-sm leading-6 text-slate-500">
+                  {card.description}
+                </p>
 
-            <p className="mt-2 text-sm text-slate-500">
-              View and manage your account.
-            </p>
-          </Link>
-
-          <Link
-            href="/pricing"
-            className="block rounded-2xl border border-slate-200 bg-white p-8 transition hover:-translate-y-1 hover:shadow-lg">
-            <Crown className="mb-6 h-8 w-8 text-blue-800" />
-
-            <h2 className="mb-3 text-2xl font-bold text-slate-900">
-              Pricing & Upgrade
-            </h2>
-
-            <p className="text-slate-500">
-              Explore Pro membership and unlock more benefits.
-            </p>
-          </Link>
-
+                <span className="mt-4 text-sm font-semibold text-blue-700">
+                  Explore →
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </main>

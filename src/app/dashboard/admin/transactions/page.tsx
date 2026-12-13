@@ -48,6 +48,7 @@ export default function AdminTransactionsPage() {
 
   const fetchPayments = async () => {
     try {
+      setLoading(true);
       setError("");
 
       const response = await fetch(
@@ -91,11 +92,11 @@ export default function AdminTransactionsPage() {
       return;
     }
 
-    const loadPayments = async () => {
-      await fetchPayments();
-    };
+    const timeoutId = window.setTimeout(() => {
+      void fetchPayments();
+    }, 0);
 
-    loadPayments();
+    return () => window.clearTimeout(timeoutId);
   }, [session, isPending, router]);
 
   const filteredPayments = useMemo(() => {
@@ -126,6 +127,37 @@ export default function AdminTransactionsPage() {
     (payment) => payment.userRole === "tutor"
   ).length;
 
+  const statistics = [
+    {
+      title: "Total Transactions",
+      value: payments.length.toString(),
+      icon: CreditCard,
+      color: "text-blue-600",
+      bg: "bg-blue-50",
+    },
+    {
+      title: "Total Revenue",
+      value: `$${totalRevenue.toFixed(2)}`,
+      icon: TrendingUp,
+      color: "text-green-600",
+      bg: "bg-green-50",
+    },
+    {
+      title: "Student Payments",
+      value: studentPayments.toString(),
+      icon: Users,
+      color: "text-purple-600",
+      bg: "bg-purple-50",
+    },
+    {
+      title: "Tutor Payments",
+      value: tutorPayments.toString(),
+      icon: Users,
+      color: "text-orange-600",
+      bg: "bg-orange-50",
+    },
+  ];
+
   if (isPending || !session || session.user.role !== "admin") {
     return (
       <div className="flex min-h-screen items-center justify-center">
@@ -135,99 +167,85 @@ export default function AdminTransactionsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-10">
-      <div className="mx-auto max-w-7xl">
+    <main className="min-h-screen overflow-x-hidden bg-slate-50 px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
+      <div className="mx-auto w-full max-w-7xl">
 
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-6 sm:mb-8">
           <Link
             href="/dashboard/admin"
-            className="mb-5 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600"
+            className="mb-4 inline-flex items-center gap-2 text-sm text-slate-500 transition hover:text-blue-600 sm:mb-5"
           >
             <ArrowLeft size={16} />
-            Back 
+            Back
           </Link>
 
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <h1 className="text-3xl font-bold text-slate-900">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
                 Transactions
               </h1>
-              <p className="mt-2 text-slate-500">
-                Monitor Pro subscriptions and payment history.
+              <p className="mt-2 text-sm leading-6 text-slate-500 sm:text-base">
+                Monitor Pro payments and payment history.
               </p>
             </div>
 
             <button
               onClick={fetchPayments}
               disabled={loading}
-              className="btn btn-primary gap-2"
+              className="btn btn-primary flex w-full shrink-0 items-center justify-center gap-2 sm:w-auto"
             >
-              <RefreshCw size={16} />
+              <RefreshCw
+                size={16}
+                className={loading ? "animate-spin" : ""}
+              />
               Refresh Transactions
             </button>
           </div>
         </div>
 
         {/* Statistics */}
-        <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-6 grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 lg:mb-8 lg:grid-cols-4">
+          {statistics.map((stat) => {
+            const Icon = stat.icon;
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <p className="text-sm text-slate-500">Total Transactions</p>
-              <CreditCard className="text-blue-600" size={23} />
-            </div>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900">
-              {payments.length}
-            </h2>
-          </div>
+            return (
+              <div
+                key={stat.title}
+                className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm text-slate-500">
+                    {stat.title}
+                  </p>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <p className="text-sm text-slate-500">Total Revenue</p>
-              <TrendingUp className="text-green-600" size={23} />
-            </div>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900">
-              ${totalRevenue.toFixed(2)}
-            </h2>
-          </div>
+                  <div className={`shrink-0 rounded-xl p-2 ${stat.bg}`}>
+                    <Icon className={stat.color} size={22} />
+                  </div>
+                </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <p className="text-sm text-slate-500">Student Payments</p>
-              <Users className="text-purple-600" size={23} />
-            </div>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900">
-              {studentPayments}
-            </h2>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <p className="text-sm text-slate-500">Tutor Payments</p>
-              <Users className="text-orange-600" size={23} />
-            </div>
-            <h2 className="mt-3 text-3xl font-bold text-slate-900">
-              {tutorPayments}
-            </h2>
-          </div>
-
+                <h2 className="mt-3 wrap-break-word text-2xl font-bold text-slate-900 sm:text-3xl">
+                  {stat.value}
+                </h2>
+              </div>
+            );
+          })}
         </div>
 
         {/* Search and Filter */}
-        <div className="mb-5 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row">
-
-          <div className="relative flex-1">
+        <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:gap-4">
+          <div className="relative min-w-0 flex-1">
             <Search
               size={18}
               className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
             />
+
             <input
               type="text"
               placeholder="Search name, email or transaction ID..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="input input-bordered w-full pl-10"
+              className="input input-bordered w-full min-w-0 pl-10"
             />
           </div>
 
@@ -243,10 +261,9 @@ export default function AdminTransactionsPage() {
         </div>
 
         {/* Transaction Table */}
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-
-          <div className="border-b border-slate-200 px-5 py-4">
-            <h2 className="font-semibold text-slate-900">
+        <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="border-b border-slate-200 px-4 py-4 sm:px-5">
+            <h2 className="text-sm font-semibold text-slate-900 sm:text-base">
               Payment History ({filteredPayments.length})
             </h2>
           </div>
@@ -256,8 +273,9 @@ export default function AdminTransactionsPage() {
               <span className="loading loading-spinner loading-lg text-primary" />
             </div>
           ) : error ? (
-            <div className="px-5 py-12 text-center">
-              <p className="text-red-600">{error}</p>
+            <div className="px-4 py-12 text-center sm:px-5">
+              <p className="wrap-break-word text-sm text-red-600">{error}</p>
+
               <button
                 onClick={fetchPayments}
                 className="btn btn-primary btn-sm mt-4"
@@ -266,21 +284,23 @@ export default function AdminTransactionsPage() {
               </button>
             </div>
           ) : filteredPayments.length === 0 ? (
-            <div className="px-5 py-16 text-center">
+            <div className="px-4 py-16 text-center sm:px-5">
               <CreditCard
                 className="mx-auto mb-3 text-slate-300"
                 size={42}
               />
+
               <h3 className="font-semibold text-slate-700">
                 No transactions found
               </h3>
-              <p className="mt-2 text-sm text-slate-400">
+
+              <p className="mt-2 text-sm leading-6 text-slate-400">
                 Payment records will appear here after successful payments.
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="table">
+            <div className="w-full overflow-x-auto">
+              <table className="table min-w-262.5">
                 <thead>
                   <tr className="bg-slate-50 text-slate-500">
                     <th>User</th>
@@ -300,12 +320,15 @@ export default function AdminTransactionsPage() {
                       className="hover:bg-slate-50"
                     >
                       <td>
-                        <p className="font-medium text-slate-800">
-                          {payment.userName || "N/A"}
-                        </p>
-                        <p className="text-xs text-slate-500">
-                          {payment.userEmail}
-                        </p>
+                        <div className="min-w-42.5">
+                          <p className="font-medium text-slate-800">
+                            {payment.userName || "N/A"}
+                          </p>
+
+                          <p className="break-all text-xs text-slate-500">
+                            {payment.userEmail}
+                          </p>
+                        </div>
                       </td>
 
                       <td>
@@ -318,7 +341,7 @@ export default function AdminTransactionsPage() {
                         {payment.planName}
                       </td>
 
-                      <td className="font-semibold text-slate-800">
+                      <td className="whitespace-nowrap font-semibold text-slate-800">
                         {payment.currency?.toUpperCase() || "USD"}{" "}
                         {Number(payment.amount).toFixed(2)}
                       </td>
@@ -339,8 +362,9 @@ export default function AdminTransactionsPage() {
                       </td>
 
                       <td>
-                        <div className="flex items-center gap-2 text-sm text-slate-500">
-                          <CalendarDays size={15} />
+                        <div className="flex items-center gap-2 whitespace-nowrap text-sm text-slate-500">
+                          <CalendarDays size={15} className="shrink-0" />
+
                           {payment.paidAt
                             ? new Date(payment.paidAt).toLocaleDateString()
                             : "N/A"}
@@ -354,6 +378,9 @@ export default function AdminTransactionsPage() {
           )}
         </div>
 
+        <p className="mt-3 text-xs text-slate-400 sm:hidden">
+          Swipe horizontally on the payment table to view all columns.
+        </p>
       </div>
     </main>
   );
