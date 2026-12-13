@@ -405,7 +405,7 @@ export default function Home() {
           <div className="md:text-right">
             <h3 className="font-bold text-white">Quick Links</h3>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm md:justify-end">
-              <Link href="#subjects" className="hover:text-sky-400">Find Tutors</Link>
+              <Link href="/sign-up" className="hover:text-sky-400">Find Tutors</Link>
               <Link href="#how-it-works" className="hover:text-sky-400">How It Works</Link>
               <Link href="/sign-in" className="hover:text-sky-400">Sign In</Link>
               <Link href="/sign-up" className="hover:text-sky-400">Sign Up</Link>
