@@ -48,7 +48,7 @@ export default function SignUpPage() {
   }
 };
   return (
-    <main className="flex min-h-screen bg-slate-50">
+    <main className="flex min-h-screen flex-col bg-slate-50 lg:flex-row">
       {/* Left Information Panel */}
       <section className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-blue-950 p-12 text-white lg:flex">
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sky-500/20 blur-3xl" />
@@ -97,7 +97,7 @@ export default function SignUpPage() {
       </section>
 
       {/* Sign Up Form */}
-      <section className="flex w-full items-center justify-center px-5 py-12 lg:w-1/2">
+      <section className="flex min-h-screen w-full items-center justify-center px-4 py-8 sm:px-6 sm:py-12 lg:w-1/2 lg:px-8">
         <div className="w-full max-w-md">
           <Link
             href="/"
@@ -112,7 +112,7 @@ export default function SignUpPage() {
               <GraduationCap size={27} />
             </div>
 
-            <h2 className="text-3xl font-extrabold text-blue-950">
+            <h2 className="text-2xl font-extrabold text-blue-950 sm:text-3xl">
               Create an Account
             </h2>
 
@@ -121,7 +121,7 @@ export default function SignUpPage() {
             </p>
           </div>
 
-          <form className="space-y-5" onSubmit={handleSignUp}>
+          <form className="space-y-4 sm:space-y-5" onSubmit={handleSignUp}>
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Full Name
@@ -133,7 +133,7 @@ export default function SignUpPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your full name"
-                  className="w-full rounded-xl border border-slate-200 bg-white py-3.5 pr-4 pl-12 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-600 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   required
                 />
               </div>

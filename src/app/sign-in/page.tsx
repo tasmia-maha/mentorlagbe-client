@@ -59,7 +59,7 @@ export default function SignInPage() {
   };
 
   return (
-    <main className="flex min-h-screen bg-slate-50">
+    <main className="flex min-h-screen flex-col bg-slate-50 lg:flex-row">
       {/* Left Panel */}
       <section className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-blue-950 p-12 text-white lg:flex">
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sky-500/20 blur-3xl" />
@@ -102,7 +102,7 @@ export default function SignInPage() {
       </section>
 
       {/* Sign In Form */}
-      <section className="flex w-full items-center justify-center px-5 py-12 lg:w-1/2">
+      <section className="flex min-h-screen w-full items-center justify-center px-4 py-8 sm:px-6 sm:py-12 lg:w-1/2 lg:px-8">
         <div className="w-full max-w-md">
           <Link
             href="/"
@@ -117,7 +117,7 @@ export default function SignInPage() {
               <GraduationCap size={27} />
             </div>
 
-            <h2 className="text-3xl font-extrabold text-blue-950">
+            <h2 className="text-2xl font-extrabold text-blue-950 sm:text-3xl">
               Welcome Back!
             </h2>
 
@@ -126,7 +126,7 @@ export default function SignInPage() {
             </p>
           </div>
 
-          <form className="space-y-6" onSubmit={handleSignIn}>
+          <form className="space-y-5 sm:space-y-6" onSubmit={handleSignIn}>
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Email Address

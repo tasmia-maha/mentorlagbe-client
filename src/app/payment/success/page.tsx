@@ -58,11 +58,11 @@ function PaymentSuccessContent() {
   }, [searchParams]);
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-12">
-      <div className="w-full max-w-lg rounded-3xl bg-white p-8 text-center shadow-xl">
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-8 sm:py-12">
+      <div className="w-full max-w-lg rounded-3xl bg-white p-5 text-center shadow-xl sm:p-8">
         {status === "loading" && (
           <>
-            <LoaderCircle className="mx-auto mb-5 h-16 w-16 animate-spin text-blue-600" />
+            <LoaderCircle className="mx-auto mb-5 h-12 w-12 animate-spin text-blue-600 sm:h-16 sm:w-16"/>
             <h1 className="text-2xl font-bold text-slate-900">
               Verifying Payment
             </h1>
@@ -71,8 +71,8 @@ function PaymentSuccessContent() {
 
         {status === "success" && (
           <>
-            <CheckCircle className="mx-auto mb-5 h-16 w-16 text-green-500" />
-            <h1 className="text-3xl font-bold text-slate-900">
+            <CheckCircle className="mx-auto mb-5 h-12 w-12 text-green-500 sm:h-16 sm:w-16" />
+            <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
               Payment Successful!
             </h1>
           </>
@@ -80,8 +80,8 @@ function PaymentSuccessContent() {
 
         {status === "error" && (
           <>
-            <XCircle className="mx-auto mb-5 h-16 w-16 text-red-500" />
-            <h1 className="text-3xl font-bold text-slate-900">
+            <XCircle className="mx-auto mb-5 h-12 w-12 text-red-500 sm:h-16 sm:w-16" />
+            <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
               Payment Verification Failed
             </h1>
           </>
