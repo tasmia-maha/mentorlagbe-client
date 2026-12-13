@@ -1,6 +1,8 @@
+"use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import {ArrowRight,BookOpen,GraduationCap,MapPin,Search,ShieldCheck,Users,Video,Wallet, Star,CheckCircle2,Calculator,Atom,FlaskConical,Dna,Code2,} from "lucide-react";
+import {Menu,X,ArrowRight,BookOpen,GraduationCap,MapPin,Search,ShieldCheck,Users,Video,Wallet, Star,CheckCircle2,Calculator,Atom,FlaskConical,Dna,Code2,} from "lucide-react";
 const subjects = [
   { name: "Mathematics", icon: Calculator, tutors: "120+ Tutors" },
   { name: "Physics", icon: Atom, tutors: "85+ Tutors" },
@@ -35,54 +37,129 @@ const steps = [
 ];
 
 export default function Home() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <main className="min-h-screen bg-white text-slate-800">
       {/* Navbar */}
+      
+      {/* Navbar */}
       <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-900 text-white">
-              <GraduationCap size={25} />
-            </div>
-            <span className="text-2xl font-extrabold tracking-tight text-blue-950">
-              Mentor<span className="text-sky-500">Lagbe</span>
-            </span>
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-5 sm:py-4 lg:px-8">
+
+        {/* Logo */}
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2"
+          onClick={() => setIsMenuOpen(false)}>
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-900 text-white sm:h-10 sm:w-10">
+            <GraduationCap size={23} />
+          </div>
+          <span className="text-xl font-extrabold tracking-tight text-blue-950 sm:text-2xl">
+            Mentor<span className="text-sky-500">Lagbe</span>
+          </span>
+        </Link>
+
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
+          <Link href="/" className="text-blue-900">Home</Link>
+          <Link href="/sign-up" className="transition hover:text-blue-700">Find Tutors</Link>
+          <Link href="#how-it-works" className="transition hover:text-blue-700">How It Works</Link>
+          <Link href="#about" className="transition hover:text-blue-700">About</Link>
+        </nav>
+
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-3 md:flex">
+          <Link
+            href="/sign-in"
+            className="rounded-lg px-4 py-2 text-sm font-semibold text-blue-900 transition hover:bg-blue-50">
+              Sign In
+          </Link>
+          <Link
+            href="/sign-up"
+            className="rounded-lg bg-blue-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-800">
+              Get Started
+          </Link>
+        </div>
+
+        {/* Mobile Actions */}
+        <div className="flex items-center gap-2 md:hidden">
+          <Link
+            href="/sign-up"
+            className="rounded-lg bg-blue-900 px-3 py-2 text-xs font-semibold text-white sm:px-4 sm:text-sm">
+              Get Started
           </Link>
 
-          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
-            <Link href="/" className="text-blue-900">Home</Link>
-            <Link href="/sign-up" className="transition hover:text-blue-700">Find Tutors</Link>
-            <Link href="#how-it-works" className="transition hover:text-blue-700">How It Works</Link>
-            <Link href="#about" className="transition hover:text-blue-700">About</Link>
-          </nav>
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-blue-950 transition hover:bg-sky-50">
+            {isMenuOpen ? <X size={23} /> : <Menu size={23} />}
+          </button>
+        </div>
+      </div>
 
-          <div className="flex items-center gap-3">
+      {/* Mobile Dropdown Menu */}
+      {isMenuOpen && (
+        <nav className="border-t border-slate-100 bg-white px-5 py-4 shadow-lg md:hidden">
+          <div className="flex flex-col gap-1">
+            <Link
+              href="/"
+              onClick={() => setIsMenuOpen(false)}
+              className="rounded-lg bg-sky-50 px-4 py-3 text-sm font-semibold text-blue-900"
+            >
+              Home
+            </Link>
+
+            <Link
+              href="/sign-up"
+              onClick={() => setIsMenuOpen(false)}
+              className="rounded-lg px-4 py-3 text-sm font-medium text-slate-600 hover:bg-sky-50 hover:text-blue-900"
+            >
+              Find Tutors
+            </Link>
+
+            <Link
+              href="#how-it-works"
+              onClick={() => setIsMenuOpen(false)}
+              className="rounded-lg px-4 py-3 text-sm font-medium text-slate-600 hover:bg-sky-50 hover:text-blue-900"
+            >
+              How It Works
+            </Link>
+
+            <Link
+              href="#about"
+              onClick={() => setIsMenuOpen(false)}
+              className="rounded-lg px-4 py-3 text-sm font-medium text-slate-600 hover:bg-sky-50 hover:text-blue-900"
+            >
+              About
+            </Link>
+
             <Link
               href="/sign-in"
-              className="hidden rounded-lg px-4 py-2 text-sm font-semibold text-blue-900 transition hover:bg-blue-50 sm:block"
+              onClick={() => setIsMenuOpen(false)}
+              className="mt-2 rounded-lg border border-blue-900 px-4 py-3 text-center text-sm font-semibold text-blue-900 transition hover:bg-blue-50"
             >
               Sign In
             </Link>
-            <Link
-              href="/sign-up"
-              className="rounded-lg bg-blue-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-800"
-            >
-              Get Started
-            </Link>
           </div>
-        </div>
-      </header>
+        </nav>
+      )}
+    </header>
+
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-linear-to-br from-blue-50 via-white to-sky-50">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-28 lg:px-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:gap-12 sm:px-5 sm:py-16 md:grid-cols-2 md:py-24 lg:px-8 lg:py-28">
           <div>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-100 bg-white px-4 py-2 text-sm font-medium text-blue-900 shadow-sm">
               <Star size={15} className="fill-amber-400 text-amber-400" />
               Your learning journey starts here
             </div>
 
-            <h1 className="max-w-xl text-4xl leading-tight font-extrabold tracking-tight text-blue-950 sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-xl text-3xl leading-tight font-extrabold tracking-tight text-blue-950 min-[400px]:text-4xl sm:text-5xl lg:text-6xl">
               The Right Tutor.
               <br />
               <span className="text-sky-500">The Right Future.</span>
@@ -93,7 +170,7 @@ export default function Home() {
               with the right mentor to achieve your academic goals.
             </p>
 
-            <div className="mt-9 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-col gap-3 min-[400px]:flex-row sm:mt-9 sm:gap-4">
               <Link
                 href="/sign-up"
                 className="inline-flex items-center gap-2 rounded-xl bg-blue-900 px-6 py-3.5 font-semibold text-white shadow-lg shadow-blue-900/15 transition hover:-translate-y-0.5 hover:bg-blue-800"
@@ -125,7 +202,7 @@ export default function Home() {
             <div className="absolute -top-8 -left-8 h-40 w-40 rounded-full bg-sky-200/50 blur-3xl" />
             <div className="absolute -right-8 -bottom-8 h-40 w-40 rounded-full bg-amber-100 blur-3xl" />
 
-            <div className="relative rounded-3xl border border-white bg-white p-5 shadow-2xl shadow-blue-900/10 sm:p-7">
+            <div className="relative rounded-3xl border border-white bg-white p-4 shadow-2xl shadow-blue-900/10 sm:p-7">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-slate-500">Learning made easier</p>
@@ -187,11 +264,11 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 sm:mt-12 sm:gap-5 lg:grid-cols-3">
             {subjects.map((subject) => (
               <div
                 key={subject.name}
-                className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-sky-200 hover:shadow-xl hover:shadow-blue-900/5"
+                className="group rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-sky-200 hover:shadow-xl hover:shadow-blue-900/5 sm:p-6"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-50 text-blue-900 transition group-hover:bg-blue-900 group-hover:text-white">
@@ -227,13 +304,13 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-14 sm:gap-6 md:grid-cols-3 md:gap-8">
             {steps.map((step) => {
               const Icon = step.icon;
               return (
                 <div
                   key={step.number}
-                  className="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm"
+                  className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm sm:p-7"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-50 text-blue-900">
@@ -259,7 +336,7 @@ export default function Home() {
       {/* Learning modes */}
       <section id="about" className="scroll-mt-24 px-5 py-20 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="grid items-center gap-10 rounded-3xl bg-blue-950 p-8 text-white md:grid-cols-2 md:p-14">
+          <div className="grid items-center gap-8 rounded-3xl bg-blue-950 p-5 text-white sm:gap-10 sm:p-8 md:grid-cols-2 md:p-14">
             <div>
               <span className="text-sm font-bold tracking-widest text-sky-300 uppercase">
                 Learn Your Way
@@ -273,7 +350,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 min-[400px]:grid-cols-2">
               <div className="rounded-2xl border border-white/10 bg-white/10 p-6">
                 <Video size={30} className="text-sky-300" />
                 <h3 className="mt-5 text-lg font-bold">Online Learning</h3>
@@ -314,7 +391,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="bg-slate-950 px-5 py-12 text-slate-300 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2">
           <div>
             <Link href="/" className="text-2xl font-extrabold text-white">
               Mentor<span className="text-sky-400">Lagbe</span>
@@ -327,7 +404,7 @@ export default function Home() {
 
           <div className="md:text-right">
             <h3 className="font-bold text-white">Quick Links</h3>
-            <div className="mt-4 flex flex-wrap gap-5 text-sm md:justify-end">
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm md:justify-end">
               <Link href="#subjects" className="hover:text-sky-400">Find Tutors</Link>
               <Link href="#how-it-works" className="hover:text-sky-400">How It Works</Link>
               <Link href="/sign-in" className="hover:text-sky-400">Sign In</Link>
