@@ -171,7 +171,7 @@ function TuitionDetailsContent() {
   if (!tuition) return null;
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-8">
+    <main className="min-h-screen bg-slate-50 px-4 py-6 sm:px-8 sm:py-10">
       <div className="mx-auto max-w-6xl">
 
         {/* Back Link */}
@@ -183,7 +183,7 @@ function TuitionDetailsContent() {
           Back
         </button>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-3">
 
           {/* Tuition Details */}
           <div className="space-y-6 lg:col-span-2">
@@ -193,17 +193,17 @@ function TuitionDetailsContent() {
               <Image
                 src={tuition.bannerImage}
                 alt={tuition.title}
-                className="h-64 w-full rounded-2xl object-cover shadow-sm"
+                className="h-48 w-full rounded-2xl object-cover shadow-sm sm:h-64"
                 width={800}
                 height={400}
               />
             ) : (
-              <div className="flex h-64 items-center justify-center rounded-2xl bg-linear-to-br from-blue-100 to-indigo-100">
+              <div className="flex h-48 items-center justify-center rounded-2xl bg-linear-to-br from-blue-100 to-indigo-100 sm:h-64">
                 <BookOpen size={70} className="text-blue-400" />
               </div>
             )}
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
 
               <div className="mb-4 flex flex-wrap gap-2">
                 <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
@@ -215,11 +215,11 @@ function TuitionDetailsContent() {
                 </span>
               </div>
 
-              <h1 className="text-3xl font-bold text-slate-900">
+              <h1 className="wrap-break-word text-2xl font-bold text-slate-900 sm:text-3xl">
                 {tuition.title}
               </h1>
 
-              <p className="mt-4 leading-7 text-slate-600">
+              <p className="mt-4 wrap-break-word text-sm leading-7 text-slate-600 sm:text-base">
                 {tuition.description}
               </p>
 
