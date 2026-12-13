@@ -52,7 +52,7 @@ export default function Home() {
 
           <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
             <Link href="/" className="text-blue-900">Home</Link>
-            <Link href="#subjects" className="transition hover:text-blue-700">Find Tutors</Link>
+            <Link href="/sign-up" className="transition hover:text-blue-700">Find Tutors</Link>
             <Link href="#how-it-works" className="transition hover:text-blue-700">How It Works</Link>
             <Link href="#about" className="transition hover:text-blue-700">About</Link>
           </nav>
@@ -96,7 +96,7 @@ export default function Home() {
 
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
-                href="#subjects"
+                href="/sign-up"
                 className="inline-flex items-center gap-2 rounded-xl bg-blue-900 px-6 py-3.5 font-semibold text-white shadow-lg shadow-blue-900/15 transition hover:-translate-y-0.5 hover:bg-blue-800"
               >
                 Find a Tutor <ArrowRight size={18} />
@@ -169,23 +169,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="border-y border-slate-100 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-5 py-10 md:grid-cols-4 lg:px-8">
-          {[
-            ["500+", "Learning Opportunities"],
-            ["200+", "Qualified Tutors"],
-            ["20+", "Subjects"],
-            ["2", "Learning Modes"],
-          ].map(([value, label]) => (
-            <div key={label} className="text-center">
-              <p className="text-3xl font-extrabold text-blue-950">{value}</p>
-              <p className="mt-1 text-sm text-slate-500">{label}</p>
-            </div>
-          ))}
         </div>
       </section>
 

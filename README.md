@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MentorLagbe – Smart Tuition & Mentorship Platform
 
-## Getting Started
+MentorLagbe is a full-stack tuition and mentorship platform that connects students with tutors. Students can explore approved tuition posts and apply for suitable opportunities, while tutors can publish tuition listings and manage student applications.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Authentication & User Roles
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Student and Tutor registration and login.
+- Secure authentication using Better Auth.
+- Role-based access control for Students, Tutors, and Admins.
+- Protected dashboards and API routes.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Student Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Browse and search approved tuition posts.
+- View detailed tuition information.
+- Apply for tuition opportunities.
+- Track application status.
+- Manage profile information and profile image.
+- Upgrade to Pro plan.
 
-## Learn More
+### Tutor Features
 
-To learn more about Next.js, take a look at the following resources:
+- Create and manage tuition posts.
+- View tuition approval status.
+- Manage student applications.
+- Accept or reject applications.
+- Free plan allows up to 2 tuition posts.
+- Pro plan supports unlimited tuition posts.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Admin Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Manage users.
+- Approve or reject tuition posts.
+- View platform statistics.
+- Monitor payment transactions.
 
-## Deploy on Vercel
+### Payment & Image Upload
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Stripe Checkout integration.
+- Student Pro plan: $10 one-time payment.
+- Tutor Pro plan: $15 one-time payment.
+- Payment verification and webhook handling.
+- Profile image upload using ImgBB.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Technology Stack
+
+**Frontend**
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- DaisyUI
+- Lucide React
+
+**Backend**
+
+- Node.js
+- Express.js
+- MongoDB
+- Better Auth
+- JWT
+- Stripe
+- ImgBB API
+
+## Project Structure
+
+- `mentorlagbe-client/` – Frontend application.
+- `mentorlagbe-server/` – Backend API.
+
+## Main Application Routes
+
+| Page              | Route                |
+| ----------------- | -------------------- |
+| Home              | `/`                  |
+| Browse Tuitions   | `/tuitions`          |
+| Tuition Details   | `/tuitions/[id]`     |
+| Pricing           | `/pricing`           |
+| Sign Up           | `/sign-up`           |
+| Sign In           | `/sign-in`           |
+| Student Dashboard | `/dashboard/student` |
+| Tutor Dashboard   | `/dashboard/tutor`   |
+| Admin Dashboard   | `/dashboard/admin`   |
+| Profile           | `/dashboard/profile` |
+
+## Database Collections
+
+The application uses four main MongoDB collections:
+
+- `users`
+- `tuitions`
+- `applications`
+- `payments`
+
+## Security
+
+- Role-based authorization.
+- Protected backend API endpoints.
+- Secure payment verification.
+- Stripe webhook verification.
+- Environment-based secret management.
+- Input and image upload validation.
+
+## Developer
+
+**Tasmia Akter**  
+CSE Student | Bangladesh Army International University of Science and Technology (BAIUST)
+
+GitHub: https://github.com/tasmia-maha
+
+---
+
+**MentorLagbe – Find the Right Tutor. Build the Right Future.**
