@@ -1,14 +1,13 @@
 
 import Link from "next/link";
-import {ArrowRight,BookOpen,GraduationCap,MapPin,Search,ShieldCheck,Users,Video,Wallet,Star,CheckCircle2,} from "lucide-react";
-
+import {ArrowRight,BookOpen,GraduationCap,MapPin,Search,ShieldCheck,Users,Video,Wallet, Star,CheckCircle2,Calculator,Atom,FlaskConical,Dna,Code2,} from "lucide-react";
 const subjects = [
-  { name: "Mathematics", icon: "📐", tutors: "120+ Tutors" },
-  { name: "Physics", icon: "⚛️", tutors: "85+ Tutors" },
-  { name: "Chemistry", icon: "🧪", tutors: "70+ Tutors" },
-  { name: "English", icon: "📚", tutors: "95+ Tutors" },
-  { name: "Biology", icon: "🧬", tutors: "60+ Tutors" },
-  { name: "Programming", icon: "💻", tutors: "45+ Tutors" },
+  { name: "Mathematics", icon: Calculator, tutors: "120+ Tutors" },
+  { name: "Physics", icon: Atom, tutors: "85+ Tutors" },
+  { name: "Chemistry", icon: FlaskConical, tutors: "70+ Tutors" },
+  { name: "English", icon: BookOpen, tutors: "95+ Tutors" },
+  { name: "Biology", icon: Dna, tutors: "60+ Tutors" },
+  { name: "Programming", icon: Code2, tutors: "45+ Tutors" },
 ];
 
 const steps = [
@@ -195,7 +194,9 @@ export default function Home() {
                 className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-sky-200 hover:shadow-xl hover:shadow-blue-900/5"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-3xl">{subject.icon}</span>
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-50 text-blue-900 transition group-hover:bg-blue-900 group-hover:text-white">
+                    <subject.icon size={28} strokeWidth={1.8} />
+                  </div>
                   <ArrowRight
                     size={20}
                     className="text-slate-300 transition group-hover:translate-x-1 group-hover:text-blue-900"
