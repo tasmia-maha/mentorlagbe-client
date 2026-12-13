@@ -96,7 +96,7 @@ export default function PricingPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-12">
+    <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 sm:py-12">
 
       <div className="mx-auto max-w-6xl">
 
@@ -108,13 +108,13 @@ export default function PricingPage() {
           Back
         </button>
 
-        <div className="mb-14 text-center">
+        <div className="mb-10 text-center sm:mb-14">
           <span className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
             <Sparkles size={16} />
             Simple & Transparent Pricing
           </span>
 
-          <h1 className="mt-5 text-4xl font-extrabold text-slate-900 sm:text-5xl">
+          <h1 className="mt-5 text-3xl font-extrabold text-slate-900 min-[400px]:text-4xl sm:text-5xl">
             Choose Your Perfect Plan
           </h1>
 
@@ -141,12 +141,12 @@ export default function PricingPage() {
           </div>
         )}
 
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
 
           {/* Free Plan */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
 
-            <h2 className="text-2xl font-bold text-slate-900">
+            <h2 className="text-4xl font-extrabold text-slate-900 sm:text-5xl">
               Free Plan
             </h2>
 
@@ -183,15 +183,15 @@ export default function PricingPage() {
           </div>
 
           {/* Pro Plan */}
-          <div className="relative rounded-2xl border-2 border-blue-600 bg-white p-8 shadow-xl">
+          <div className="relative rounded-2xl border-2 border-blue-600 bg-white p-5 shadow-xl sm:p-8">
 
-            <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-blue-600 px-5 py-2 text-xs font-bold text-white">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-blue-600 px-4 py-2 text-[11px] font-bold text-white sm:-top-4 sm:px-5 sm:text-xs">
               RECOMMENDED
             </div>
 
             <div className="flex items-center gap-2">
               <Crown className="text-blue-600" size={25} />
-              <h2 className="text-2xl font-bold text-slate-900">
+              <h2 className="text-4xl font-extrabold text-slate-900 sm:text-5xl">
                 Pro Plan
               </h2>
             </div>
