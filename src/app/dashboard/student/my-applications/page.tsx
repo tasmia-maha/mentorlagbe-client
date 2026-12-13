@@ -1,0 +1,334 @@
+
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import {
+  BookOpen,
+  Clock,
+  CheckCircle,
+  XCircle,
+  ArrowLeft,
+} from "lucide-react";
+
+import { authClient } from "@/lib/auth";
+
+type Application = {
+  _id: string;
+  tuitionId: string;
+  tuitionTitle: string;
+  subject: string;
+  monthlyFee: number;
+  tutorEmail: string;
+  studentName: string;
+  studentEmail: string;
+  studentPhone: string;
+  preferredSchedule: string;
+  studentNote: string;
+  status: "pending" | "accepted" | "rejected";
+  appliedAt: string;
+};
+
+export default function MyApplicationsPage() {
+  const router = useRouter();
+  const session = authClient.useSession();
+
+  const [applications, setApplications] = useState<Application[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (session.isPending) return;
+
+    if (!session.data) {
+      router.replace("/sign-in");
+      return;
+    }
+
+    if (session.data.user.role !== "student") {
+      router.replace("/dashboard/tutor");
+      return;
+    }
+
+    const fetchApplications = async () => {
+      try {
+        setError("");
+
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/api/applications/my`,
+          {
+            method: "GET",
+            credentials: "include",
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.message || "Failed to load your applications."
+          );
+        }
+
+        setApplications(data.applications || []);
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Something went wrong."
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchApplications();
+  }, [session.isPending, session.data, router]);
+
+  const pendingCount = applications.filter(
+    (app) => app.status === "pending"
+  ).length;
+
+  const acceptedCount = applications.filter(
+    (app) => app.status === "accepted"
+  ).length;
+
+  const rejectedCount = applications.filter(
+    (app) => app.status === "rejected"
+  ).length;
+
+  const getStatusStyle = (status: Application["status"]) => {
+    switch (status) {
+      case "accepted":
+        return "bg-green-100 text-green-700";
+
+      case "rejected":
+        return "bg-red-100 text-red-700";
+
+      default:
+        return "bg-yellow-100 text-yellow-700";
+    }
+  };
+
+  const getStatusIcon = (status: Application["status"]) => {
+    switch (status) {
+      case "accepted":
+        return <CheckCircle size={16} />;
+
+      case "rejected":
+        return <XCircle size={16} />;
+
+      default:
+        return <Clock size={16} />;
+    }
+  };
+
+  if (session.isPending || loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <span className="loading loading-spinner loading-lg text-primary" />
+      </div>
+    );
+  }
+
+  if (!session.data || session.data.user.role !== "student") {
+    return null;
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-8">
+      <div className="mx-auto max-w-6xl">
+
+        {/* Header */}
+        <div className="mb-8">
+          <p className="mb-2 text-sm font-semibold text-blue-600">
+            STUDENT DASHBOARD
+          </p>
+
+          <h1 className="text-3xl font-bold text-slate-900">
+            My Applications
+          </h1>
+
+          <p className="mt-2 text-slate-500">
+            Track the status of all your tuition applications.
+          </p>
+        </div>
+        {/* Back */}
+        <button
+          onClick={() => router.back()}
+          className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-700"
+        >
+          <ArrowLeft size={18} />
+          Back
+        </button>
+        {/* Statistics */}
+        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <BookOpen className="mb-3 text-blue-600" size={25} />
+            <p className="text-sm text-slate-500">Total Applications</p>
+            <h2 className="text-2xl font-bold text-slate-900">
+              {applications.length}
+            </h2>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <Clock className="mb-3 text-yellow-500" size={25} />
+            <p className="text-sm text-slate-500">Pending</p>
+            <h2 className="text-2xl font-bold text-slate-900">
+              {pendingCount}
+            </h2>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <CheckCircle className="mb-3 text-green-600" size={25} />
+            <p className="text-sm text-slate-500">Accepted</p>
+            <h2 className="text-2xl font-bold text-slate-900">
+              {acceptedCount}
+            </h2>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <XCircle className="mb-3 text-red-500" size={25} />
+            <p className="text-sm text-slate-500">Rejected</p>
+            <h2 className="text-2xl font-bold text-slate-900">
+              {rejectedCount}
+            </h2>
+          </div>
+        </div>
+
+        {/* Error */}
+        {error && (
+          <div className="alert alert-error mb-5">
+            <span>{error}</span>
+          </div>
+        )}
+
+        {/* Applications */}
+        {applications.length === 0 && !error ? (
+          <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+            <BookOpen
+              size={45}
+              className="mx-auto mb-4 text-slate-300"
+            />
+
+            <h2 className="text-xl font-bold text-slate-800">
+              No Applications Yet
+            </h2>
+
+            <p className="mt-2 text-slate-500">
+              You have not applied for any tuition yet.
+            </p>
+
+            <Link
+              href="/tuitions"
+              className="btn mt-6 border-0 bg-blue-600 text-white hover:bg-blue-700"
+            >
+              Find Tutors
+            </Link>
+          </div>
+        ) : (
+          <div className="space-y-5">
+            {applications.map((application) => (
+              <div
+                key={application._id}
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+              >
+                {/* Title and Status */}
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                  <div>
+                    <h2 className="text-xl font-bold text-slate-900">
+                      {application.tuitionTitle}
+                    </h2>
+
+                    <p className="mt-1 text-sm text-slate-500">
+                      {application.subject}
+                    </p>
+                  </div>
+
+                  <span
+                    className={`flex w-fit items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold capitalize ${getStatusStyle(
+                      application.status
+                    )}`}
+                  >
+                    {getStatusIcon(application.status)}
+                    {application.status}
+                  </span>
+                </div>
+
+                {/* Details */}
+                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div>
+                    <p className="text-sm text-slate-400">
+                      Monthly Fee
+                    </p>
+                    <p className="mt-1 font-semibold text-slate-700">
+                      ৳{application.monthlyFee}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm text-slate-400">
+                      Preferred Schedule
+                    </p>
+                    <p className="mt-1 font-semibold text-slate-700">
+                      {application.preferredSchedule}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm text-slate-400">
+                      Tutor Email
+                    </p>
+                    <p className="mt-1 break-all font-semibold text-slate-700">
+                      {application.tutorEmail}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Student Note */}
+                {application.studentNote && (
+                  <div className="mt-5">
+                    <p className="text-sm font-semibold text-slate-600">
+                      Your Note
+                    </p>
+
+                    <p className="mt-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-600">
+                      {application.studentNote}
+                    </p>
+                  </div>
+                )}
+
+                {/* Date */}
+                <p className="mt-5 border-t border-slate-100 pt-4 text-xs text-slate-400">
+                  Applied on:{" "}
+                  {new Date(application.appliedAt).toLocaleDateString()}
+                </p>
+
+                {/* Status Message */}
+                {application.status === "pending" && (
+                  <div className="mt-4 rounded-lg bg-yellow-50 p-3 text-sm text-yellow-800">
+                    Your application is waiting for the tutor&apos;s response.
+                  </div>
+                )}
+
+                {application.status === "accepted" && (
+                  <div className="mt-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">
+                    Congratulations! Your application has been accepted.
+                  </div>
+                )}
+
+                {application.status === "rejected" && (
+                  <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">
+                    Unfortunately, your application was rejected.
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
