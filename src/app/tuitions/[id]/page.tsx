@@ -268,7 +268,7 @@ function TuitionDetailsContent() {
             </div>
 
             {/* Tutor Information */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
               <h2 className="mb-5 text-xl font-bold text-slate-900">
                 About the Tutor
               </h2>
@@ -282,7 +282,7 @@ function TuitionDetailsContent() {
                   <h3 className="font-bold text-slate-800">
                     {tuition.tutorName}
                   </h3>
-                  <p className="mt-1 flex items-center gap-2 text-sm text-slate-500">
+                  <p className="mt-1 flex flex-wrap items-center gap-2 break-all text-sm text-slate-500">
                     <Mail size={15} />
                     {tuition.tutorEmail}
                   </p>
@@ -293,20 +293,20 @@ function TuitionDetailsContent() {
 
           {/* Application Form */}
           <aside>
-            <div className="sticky top-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:sticky lg:top-6">
 
               <p className="text-sm text-slate-500">
                 Monthly Tuition Fee
               </p>
 
-              <h2 className="mb-6 text-3xl font-bold text-blue-700">
+              <h2 className="mb-5 text-2xl font-bold text-blue-700 sm:mb-6 sm:text-3xl">
                 ৳{tuition.monthlyFee}
                 <span className="text-sm font-normal text-slate-400">
                   {" "}/ month
                 </span>
               </h2>
 
-              <div className="mb-6 rounded-xl bg-blue-50 p-4">
+              <div className="mb-5 rounded-xl bg-blue-50 p-3 sm:mb-6 sm:p-4">
                 <h3 className="font-bold text-blue-900">
                   Interested in this tuition?
                 </h3>
@@ -387,7 +387,7 @@ function TuitionDetailsContent() {
                           onChange={(e) => setStudentNote(e.target.value)}
                           placeholder="Write something about your learning needs..."
                           rows={4}
-                          className="textarea textarea-bordered w-full"
+                          className="textarea textarea-bordered w-full min-w-0"
                         />
                       </div>
 
