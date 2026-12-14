@@ -47,7 +47,7 @@ export default function AdminUsersPage() {
   const fetchUsers = async () => {
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/users`,
+        "/api/users",
         {
           method: "GET",
           credentials: "include",
