@@ -1,12 +1,22 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
   cacheComponents: true,
   partialPrefetching: true,
+
+  async rewrites() {
+    return [
+      {
+        source: "/api/auth/:path*",
+        destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/auth/:path*`,
+      },
+    ];
+  },
+
   turbopack: {
     rules: {
       "*.css": {
@@ -15,6 +25,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+
   images: {
     remotePatterns: [
       {
