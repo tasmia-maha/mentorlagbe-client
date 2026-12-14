@@ -45,7 +45,7 @@ export default function ProfilePage() {
     const fetchProfile = async () => {
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/users/me`,
+          "/api/users/me",
           { credentials: "include" }
         );
 
@@ -109,7 +109,7 @@ export default function ProfilePage() {
       uploadData.append("image", file);
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/uploads/image`,
+        "/api/uploads/image",
         {
           method: "POST",
           credentials: "include",
@@ -152,7 +152,7 @@ export default function ProfilePage() {
 
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/users/me`,
+        "/api/users/me",
         {
           method: "PATCH",
           credentials: "include",

@@ -56,7 +56,7 @@ export default function MyApplicationsPage() {
         setError("");
 
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/applications/my`,
+          "/api/applications/my",
           {
             method: "GET",
             credentials: "include",

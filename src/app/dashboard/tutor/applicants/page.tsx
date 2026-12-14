@@ -103,7 +103,7 @@ export default function TutorApplicantsPage() {
       setSuccessMessage("");
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/applications/${applicationId}/status`,
+        `/api/applications/${applicationId}/status`,
         {
           method: "PATCH",
           credentials: "include",

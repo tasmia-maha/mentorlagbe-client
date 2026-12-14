@@ -55,7 +55,7 @@ export default function MyTuitionsPage() {
         setError("");
 
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/tuitions/my`,
+          "/api/tuitions/my",
           {
             method: "GET",
             credentials: "include",

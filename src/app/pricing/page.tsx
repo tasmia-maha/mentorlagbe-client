@@ -100,13 +100,13 @@ export default function PricingPage() {
 
       <div className="mx-auto max-w-6xl">
 
-        <Link
-            href="/"
-            className="mb-4 inline-flex items-center gap-2 text-sm text-slate-500 transition hover:text-blue-600 sm:mb-5"
-          >
-            <ArrowLeft size={16} />
+        <button
+          onClick={() => router.back()}
+          className="mb-4 inline-flex items-center gap-2"
+        >
+          <ArrowLeft size={16} />
             Back
-          </Link>
+        </button>
 
         <div className="mb-10 text-center sm:mb-14">
           <span className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
