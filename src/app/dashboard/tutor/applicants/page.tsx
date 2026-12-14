@@ -57,7 +57,7 @@ export default function TutorApplicantsPage() {
         setError("");
 
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/applications/tutor`,
+          "/api/applications/tutor",
           {
             method: "GET",
             credentials: "include",
