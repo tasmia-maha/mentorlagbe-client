@@ -55,7 +55,7 @@ export default function AdminTuitionsPage() {
   const fetchTuitions = useCallback(async () => {
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/tuitions/admin/pending`,
+        "/api/tuitions/admin/pending",
         {
           method: "GET",
           credentials: "include",
