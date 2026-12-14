@@ -9,17 +9,17 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
 
   async rewrites() {
-    return [
-      {
-        source: "/api/auth/:path*",
-        destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/auth/:path*`,
-      },
-      {
-        source: "/api/users/admin/stats",
-        destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/users/admin/stats`,
-      },
-    ];
-  },
+  return [
+    {
+      source: "/api/auth/:path*",
+      destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/auth/:path*`,
+    },
+    {
+      source: "/api/users/:path*",
+      destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/users/:path*`,
+    },
+  ];
+},
 
   turbopack: {
     rules: {
