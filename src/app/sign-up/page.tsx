@@ -1,4 +1,6 @@
-"use client"
+
+"use client";
+
 import { useState } from "react";
 import { authClient } from "@/lib/auth";
 import Link from "next/link";
@@ -11,44 +13,52 @@ import {
   Phone,
   BookOpen,
   ShieldCheck,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 
 export default function SignUpPage() {
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [phone, setPhone] = useState("");
-    const [role, setRole] = useState<"student" | "tutor">("student");
-    const [password, setPassword] = useState("");
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
-    const [success, setSuccess] = useState("");
-    const handleSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [role, setRole] = useState<"student" | "tutor">("student");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  const handleSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     setLoading(true);
     setError("");
     setSuccess("");
 
-  try {
-    const { error: authError } = await authClient.signUp.email({
-      name,
-      email,
-      password,
-      role,
-      phone,
-    });
-    if (authError) {
-      setError(authError.message || "Registration failed.");
-      return;
+    try {
+      const { error: authError } = await authClient.signUp.email({
+        name,
+        email,
+        password,
+        role,
+        phone,
+      });
+
+      if (authError) {
+        setError(authError.message || "Registration failed.");
+        return;
+      }
+
+      setSuccess("Account created successfully! You can now sign in.");
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
-    setSuccess("Account created successfully! You can now sign in.");
-  } catch {
-    setError("Something went wrong. Please try again.");
-  } finally {
-    setLoading(false);
-  }
-};
+  };
+
   return (
-    <main className="flex min-h-screen flex-col bg-slate-50 lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-slate-50 lg:flex-row">
       {/* Left Information Panel */}
       <section className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-blue-950 p-12 text-white lg:flex">
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sky-500/20 blur-3xl" />
@@ -122,29 +132,41 @@ export default function SignUpPage() {
           </div>
 
           <form className="space-y-4 sm:space-y-5" onSubmit={handleSignUp}>
+            {/* Full Name */}
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Full Name
               </label>
+
               <div className="relative">
-                <UserRound className="absolute top-1/2 left-4 -translate-y-1/2 text-slate-400" size={19} />
+                <UserRound
+                  className="absolute top-1/2 left-4 -translate-y-1/2 text-slate-400"
+                  size={19}
+                />
+
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your full name"
-                  className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-600 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="w-full min-w-0 rounded-xl border border-slate-200 bg-white py-3.5 pr-4 pl-12 text-sm text-slate-600 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   required
                 />
               </div>
             </div>
 
+            {/* Email */}
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Email Address
               </label>
+
               <div className="relative">
-                <Mail className="absolute top-1/2 left-4 -translate-y-1/2 text-slate-400" size={19} />
+                <Mail
+                  className="absolute top-1/2 left-4 -translate-y-1/2 text-slate-400"
+                  size={19}
+                />
+
                 <input
                   type="email"
                   value={email}
@@ -156,12 +178,18 @@ export default function SignUpPage() {
               </div>
             </div>
 
+            {/* Phone Number */}
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Phone Number
               </label>
+
               <div className="relative">
-                <Phone className="absolute top-1/2 left-4 -translate-y-1/2 text-slate-400" size={19} />
+                <Phone
+                  className="absolute top-1/2 left-4 -translate-y-1/2 text-slate-400"
+                  size={19}
+                />
+
                 <input
                   type="tel"
                   value={phone}
@@ -173,60 +201,92 @@ export default function SignUpPage() {
               </div>
             </div>
 
+            {/* Role */}
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 I want to join as
               </label>
+
               <select
                 value={role}
-                onChange={(e) => setRole(e.target.value as "student" | "tutor")}
+                onChange={(e) =>
+                  setRole(e.target.value as "student" | "tutor")
+                }
                 className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-600 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 required
               >
-                <option value="" disabled>
-                  Select your role
-                </option>
                 <option value="student">Student</option>
                 <option value="tutor">Tutor</option>
               </select>
             </div>
 
+            {/* Password with Show/Hide */}
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Password
               </label>
+
               <div className="relative">
-                <LockKeyhole className="absolute top-1/2 left-4 -translate-y-1/2 text-slate-400" size={19} />
+                <LockKeyhole
+                  className="absolute top-1/2 left-4 -translate-y-1/2 text-slate-400"
+                  size={19}
+                />
+
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create a password"
                   minLength={8}
-                  className="w-full rounded-xl border border-slate-200 bg-white py-3.5 pr-4 pl-12 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-3.5 pr-12 pl-12 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   required
                 />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute top-1/2 right-4 -translate-y-1/2 text-slate-400 transition hover:text-blue-900 focus:outline-none"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                >
+                  {showPassword ? (
+                    <EyeOff size={19} />
+                  ) : (
+                    <Eye size={19} />
+                  )}
+                </button>
               </div>
+
               <p className="mt-2 text-xs text-slate-400">
                 Use at least 8 characters.
               </p>
             </div>
+
+            {/* Error Message */}
             {error && (
-                <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
-                    {error}</p>
+              <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+                {error}
+              </p>
             )}
+
+            {/* Success Message */}
             {success && (
-                <p className="rounded-lg bg-green-50 p-3 text-sm text-green-700">
-                    {success}</p>
+              <p className="rounded-lg bg-green-50 p-3 text-sm text-green-700">
+                {success}
+              </p>
             )}
+
+            {/* Submit Button */}
             <button
-                type="submit"
-                disabled={loading}
-                className="w-full rounded-xl bg-blue-900 py-3.5 font-semibold text-white shadow-lg transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60">
-                {loading ? "Creating Account..." : "Create Account"}
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-xl bg-blue-900 py-3.5 font-semibold text-white shadow-lg transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {loading ? "Creating Account..." : "Create Account"}
             </button>
           </form>
 
+          {/* Sign In Link */}
           <p className="mt-7 text-center text-sm text-slate-500">
             Already have an account?{" "}
             <Link
@@ -243,6 +303,6 @@ export default function SignUpPage() {
           </p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
