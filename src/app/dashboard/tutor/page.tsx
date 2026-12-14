@@ -18,7 +18,10 @@ import {
 export default function TutorDashboard() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
-
+  useEffect(() => {
+  console.log("Session:", session);
+  console.log("Session Pending:", isPending);
+}, [session, isPending]);
   useEffect(() => {
     if (!isPending && !session) {
       router.replace("/sign-in");
