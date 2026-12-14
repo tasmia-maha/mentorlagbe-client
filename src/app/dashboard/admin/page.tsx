@@ -56,7 +56,7 @@ export default function AdminDashboard() {
     const fetchStats = async () => {
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/users/admin/stats`,
+          "/api/users/admin/stats",
           {
             method: "GET",
             credentials: "include",
