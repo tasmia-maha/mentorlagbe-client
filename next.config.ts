@@ -19,12 +19,20 @@ const nextConfig: NextConfig = {
       destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/users/:path*`,
     },
     {
-      source: "/api/tuitions/admin/pending",
-      destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/tuitions/admin/pending`,
+      source: "/api/tuitions/:path*",
+      destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/tuitions/:path*`,
     },
     {
-      source: "/api/payments/admin/all",
-      destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/payments/admin/all`,
+      source: "/api/applications/:path*",
+      destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/applications/:path*`,
+    },
+    {
+      source: "/api/payments/:path*",
+      destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/payments/:path*`,
+    },
+    {
+      source: "/api/uploads/:path*",
+      destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/uploads/:path*`,
     },
   ];
 },
