@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
         source: "/api/auth/:path*",
         destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/auth/:path*`,
       },
+      {
+        source: "/api/users/admin/stats",
+        destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/users/admin/stats`,
+      },
     ];
   },
 
