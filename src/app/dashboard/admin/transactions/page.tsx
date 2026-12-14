@@ -52,7 +52,7 @@ export default function AdminTransactionsPage() {
       setError("");
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/payments/admin/all`,
+        "/api/payments/admin/all",
         {
           method: "GET",
           credentials: "include",
